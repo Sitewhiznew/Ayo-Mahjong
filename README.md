@@ -1,43 +1,62 @@
 # Ayo Mahjong Website
 
 ## 🌐 1. How to clone and run this project 
-First, clone the repository:
+**First**, clone the repository
 
 ```bash
 git clone https://github.com/Sitewhiznew/Ayo-Mahjong.git
 ```
 
 ```bash
-cd ayo-mahjong
+# Navigate to the folder ayo-mahjong/
+cd ayo-mahjong/
 ```
 
-Second, install every dependencies stored in package.json
+**Second**, install every dependencies stored in package.json
 ```bash
 npm install
 ```
 
-Third, run the development server
+**Third**, run the development server
 ```bash
 npm run dev
+# or
+pnpm dev
+# or 
+yarn dev
+# or 
+bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**Fourth**, open [http://localhost:3000](http://localhost:3000) with your browser to see the result
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## 🛠️ 2. Framework/tools
+### I. Programming language
+- Javascript
+### II. Framework
+- NextJS
+- ReactJS
+- TailwindCSS
+### III. Tools
+- Web bundler: `Turbopack`
+- Version control: `Git`
+- Runtime environment: `Node.js`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📋 3. Depedencies
+- Currently no dependencies needed
 
-## Learn More
+## 4. Font styles
+- Heading-1: `32px`
+- Heading-2: `32px`
+- Heading-3: `32px`
+- Heading-4: `32px`
+- Heading-5: `32px`
+- Heading-6: `32px`
+- Paragraph: `32px`
+- Font family: `Times New Roman`
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 5. Color scheme
+- Primary color: `#121212`
+- Secondary color: `#121212`
+- Ternary color: `#221212`
+- White: `#fff`
