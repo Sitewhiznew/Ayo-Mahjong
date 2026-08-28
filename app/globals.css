@@ -1,49 +1,191 @@
+@import "tailwindcss";
+
+@theme {
+  --color-green: #1E5134;
+  --color-green-deep: #173D29;
+  --color-green-soft: #356847;
+  --color-ivory: #F1EAD9;
+  --color-tile: #F8F1E1;
+  --color-red: #BE3327;
+  --color-red-dark: #962A22;
+  --color-ink: #171914;
+  --color-ink-soft: #41453A;
+  --color-line: rgba(23, 25, 20, 0.24);
+  --color-border: rgba(23, 25, 20, 0.18);
+  --color-input: rgba(23, 25, 20, 0.20);
+
+  --font-sans: var(--font-dm-sans), sans-serif;
+  --font-bebas: var(--font-bebas-neue), sans-serif;
+  --font-mono: var(--font-space-mono), monospace;
+}
+
+/* Custom Design System Utilities & Variables */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --radius-default: 4px;
+  --radius-max: 11.2px;
+
+  /* Custom shadows */
+  --shadow-hero: 12.8px 12.8px 0px var(--color-ink);
+  --shadow-rail: 8px 9.6px 0px var(--color-ink);
+  --shadow-tile: 6.4px 8px 0px var(--color-ink);
+  --shadow-modal: 11.2px 11.2px 0px var(--color-red);
+  --shadow-modal-ink: 11.2px 11.2px 0px var(--color-ink);
+  --shadow-card: 6.4px 8px 0px var(--color-line);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0.065;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Custom Font utilities */
+.font-bebas-style {
+  font-family: var(--font-bebas-neue), sans-serif;
+  text-transform: uppercase;
+  line-height: 0.89;
+  letter-spacing: 0.015em;
+  font-weight: 400;
+}
+
+.font-mono-nav {
+  font-family: var(--font-space-mono), monospace;
+  text-transform: uppercase;
+  font-size: 10.24px;
+  letter-spacing: 0.06em;
+  font-weight: 400;
+}
+
+.font-mono-label {
+  font-family: var(--font-space-mono), monospace;
+  text-transform: uppercase;
+  font-size: 9.76px;
+  letter-spacing: 0.06em;
+  font-weight: 400;
+}
+
+.font-mono-cta {
+  font-family: var(--font-space-mono), monospace;
+  text-transform: uppercase;
+  font-size: 10.08px;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+
+.font-mono-data {
+  font-family: var(--font-space-mono), monospace;
+  letter-spacing: 0.03em;
+}
+
+/* Dynamic editorial typography clamps */
+.hero-headline {
+  font-size: clamp(67.2px, 8vw, 128px);
+}
+
+@media (max-width: 700px) {
+  .hero-headline {
+    font-size: clamp(72px, 20vw, 115.2px);
   }
 }
 
-html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+@media (max-width: 430px) {
+  .hero-headline {
+    font-size: 73.6px;
   }
 }
+
+.section-title {
+  font-size: clamp(48px, 5vw, 83.2px);
+}
+
+.format-title {
+  font-size: clamp(59.2px, 7vw, 115.2px);
+}
+
+.final-cta-title {
+  font-size: clamp(64px, 8vw, 128px);
+}
+
+.panel-title {
+  font-size: clamp(43.2px, 4.2vw, 69.6px);
+}
+
+/* Page padding clamps */
+.section-padding {
+  padding-left: clamp(16px, 7vw, 112px);
+  padding-right: clamp(16px, 7vw, 112px);
+  padding-top: clamp(84.8px, 9vw, 144px);
+  padding-bottom: clamp(84.8px, 9vw, 144px);
+}
+
+@media (max-width: 700px) {
+  .section-padding {
+    padding: 86.4px 16px;
+  }
+}
+
+.header-padding {
+  padding-left: clamp(16px, 4vw, 60px);
+  padding-right: clamp(16px, 4vw, 60px);
+}
+
+/* Custom UI shadows utility classes */
+.shadow-custom-hero {
+  box-shadow: var(--shadow-hero);
+}
+
+.shadow-custom-rail {
+  box-shadow: var(--shadow-rail);
+}
+
+.shadow-custom-tile {
+  box-shadow: var(--shadow-tile);
+}
+
+.shadow-custom-modal {
+  box-shadow: var(--shadow-modal);
+}
+
+.shadow-custom-modal-ink {
+  box-shadow: var(--shadow-modal-ink);
+}
+
+.shadow-custom-card {
+  box-shadow: var(--shadow-card);
+}
+
+/* Custom outline buttons */
+.btn-outline {
+  border: 1.5px solid var(--color-ink);
+  transition: all 0.2s ease;
+}
+
+.btn-outline:hover {
+  background-color: var(--color-ink);
+  color: var(--color-tile);
+}
+
+/* Toast animation */
+@keyframes slideIn {
+  from {
+    transform: translateY(-1rem) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
