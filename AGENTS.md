@@ -3,7 +3,7 @@
 ## Dev environment tips
 - Use `npm install` to install every depedencies required for the app to run.
 - Use `npm run dev` to run the app and can be viewed on the browser at [http://localhost:3000](http://localhost:3000).
-- Use `npm run link` before build, ensuring every code matches the type definitions and no wasted computation.
+- Use `npm run lint` before build, ensuring every code matches the type definitions and no wasted computation.
 - Use `npm run build` to run the app build process.
 
 ## Testing instructions
