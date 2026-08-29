@@ -20,16 +20,17 @@ const spaceMono = Space_Mono({
 });
 
 export const metadata = {
-  title: "Mahjong Tournai — Satu meja. Empat arah. Giliranmu.",
-  description: "Mahjong Tournai adalah turnamen Mahjong terbuka untuk pemain dan komunitas yang ingin bertemu di meja yang sama; kompetitif secara taktis, manusiawi dalam suasana.",
+  title: "Ayo Mahjong",
+  description: "Ayo Mahjong",
+  icons: {
+    icon: '/images/logo.png',
+    shortcut: '/images/logo.png',
+  }
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="id" className={`${bebasNeue.variable} ${dmSans.variable} ${spaceMono.variable} scroll-smooth`}>
-      <head>
-        <link rel="icon" href="/favicon.ico" />
-      </head>
       <body className="antialiased min-h-screen flex flex-col bg-ivory text-ink font-sans relative">
         {children}
       </body>

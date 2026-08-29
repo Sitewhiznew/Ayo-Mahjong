@@ -5,7 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build-mac": "dot_clean . && next build",
     "start": "next start",
+    "start-mac": "dot_clean . && next start",
+    "dev-mac": "dot_clean . && next dev",
     "lint": "eslint"
   },
   "dependencies": {
